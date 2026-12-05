@@ -69,7 +69,7 @@ final class JSONSessionStoreTests: XCTestCase {
 
         XCTAssertEqual(loaded.sessions.count, 2)
         XCTAssertEqual(loaded.currentSession?.isActive, true)
-        XCTAssertEqual(loaded.sessions.first?.sitAt, makeDate(2026, 2, 28, 9, 0))
+        XCTAssertEqual(loaded.sessions.last?.sitAt, makeDate(2026, 2, 28, 9, 0))
     }
 
     func testMissingFileReturnsEmptyState() {

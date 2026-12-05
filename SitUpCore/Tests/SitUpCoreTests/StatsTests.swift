@@ -109,9 +109,24 @@ final class StoredStateTests: XCTestCase {
         XCTAssertEqual(state.sessions.filter(\.isActive).count, 1)
     }
 
-    func testNormalizeClearsMissingCurrentSession() {
-        var state = StoredState(currentSessionId: UUID(), sessions: [SeatSession(sitAt: Date())])
+    func testNormalizeClearsMissingCurrentSessionWhenNoActiveSessionLeft() {
+        let closed = SeatSession(
+            sitAt: makeDate(2026, 3, 2, 9, 0),
+            standAt: makeDate(2026, 3, 2, 9, 30)
+        )
+        var state = StoredState(currentSessionId: UUID(), sessions: [closed])
+
         state.normalize()
+
         XCTAssertNil(state.currentSessionId)
+    }
+
+    func testNormalizeAdoptsActiveSessionWhenCurrentIdIsMissing() {
+        let active = SeatSession(sitAt: makeDate(2026, 3, 2, 9, 0))
+        var state = StoredState(currentSessionId: UUID(), sessions: [active])
+
+        state.normalize()
+
+        XCTAssertEqual(state.currentSessionId, active.id)
     }
 }
