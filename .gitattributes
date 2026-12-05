@@ -1,0 +1,6 @@
+* text=auto
+*.swift text
+*.yml text
+*.md text
+*.json text
+*.pbxproj text
